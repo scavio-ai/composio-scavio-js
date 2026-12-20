@@ -2915,4 +2915,7 @@ export function buildScavioToolkit(options: BuildScavioToolkitOptions = {}) {
   });
 }
 
+export { buildScavioAgentToolkit, buildScavioPlatformToolkit, scavioToolSlug, zodFromJsonSchema } from "./catalog.js";
+export type { CatalogToolkitOptions } from "./catalog.js";
+
 export default buildScavioToolkit;

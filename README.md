@@ -95,6 +95,29 @@ const page = await session.execute("LOCAL_SCAVIO_EXTRACT", {
 
 Pass `all: true` to register every tool regardless of the individual flags.
 
+## Every endpoint: agent tools and platform tools
+
+`buildScavioToolkit()` covers 33 platforms with hand-written tools. Two more toolkits reach every Scavio endpoint (2,400+ on 337 platforms), from the tool list bundled with the `scavio` package. Both are async because that list is decoded on first use.
+
+```ts
+import { Composio } from "@composio/core";
+import { buildScavioAgentToolkit, buildScavioPlatformToolkit } from "composio-scavio";
+
+const composio = new Composio();
+const session = await composio.create("user_1", {
+  experimental: {
+    customToolkits: [
+      // Three tools that reach all of them: SEARCH_TOOLS, GET_TOOL_DETAILS, CALL_TOOL.
+      await buildScavioAgentToolkit(),
+      // Every endpoint of a few platforms as its own tool: SCAVIO_COSTCO_GAS, ...
+      await buildScavioPlatformToolkit(["costco", "walmart"]),
+    ],
+  },
+});
+```
+
+Searching and reading a tool's details are free; calling a tool bills that endpoint's credits, stated in its description. An input the API refuses comes back with the tool's schema and is not charged, and errors come back as `{ error }`. Keep platform lists short: each tool's definition is sent to the model, which is what the three agent tools avoid.
+
 ## Tools
 
 All tools are grouped under the `SCAVIO` custom toolkit; agent-facing slugs are prefixed `LOCAL_SCAVIO_` (Composio convention for custom tools). Every provider is gated by its own flag.
