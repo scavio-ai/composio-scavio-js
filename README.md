@@ -22,8 +22,8 @@ Scavio is a single Search API over 31 platforms -- Google, YouTube, Amazon, Walm
 > are exposed for the first time (`WALMART_REVIEWS`, `WALMART_CATEGORY`,
 > `WALMART_OFFERS`, `WALMART_SELLER`, `WALMART_SELLER_PRODUCTS`).
 > `WALMART_OFFERS` returns the **buy-box seller only** -- there is no way to page
-> the other sellers -- and `WALMART_SELLER_PRODUCTS` returns roughly the first 40
-> items with no pagination at all.
+> the other sellers -- and `WALMART_SELLER_PRODUCTS` returns 40 items a page;
+> send `page` for the rest (since 0.7.1).
 
 > **Google is v2 only.** `/api/v1/google` was retired on 2026-08-04 and returns
 > 410, so none of its vocabulary survives here. The tools take the v2 params
